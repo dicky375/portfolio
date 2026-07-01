@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Dickson Distributed systems engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --surface:#12161F;
+    --surface-2:#161B26;
+    --line:#232A38;
+    --text:#E4E7EC;
+    --muted:#8892A4;
+    --accent:#FF8A3D;
+    --accent-2:#4FD1C5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent); color:#0B0E14;}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+  /* ---- Nav ---- */
+  nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px 0;
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px; color:var(--accent);
+    letter-spacing:0.5px;
+  }
+  .nav-links{display:flex; gap:28px; font-size:14px; color:var(--muted);}
+  .nav-links a:hover{color:var(--text);}
+
+  /* ---- Hero ---- */
+  header.hero{
+    padding:64px 0 56px;
+    border-bottom:1px solid var(--line);
+    opacity:0;
+    animation:fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(12px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; color:var(--accent-2);
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--accent-2); box-shadow:0 0 8px var(--accent-2);
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(36px, 6vw, 58px);
+    line-height:1.08;
+    letter-spacing:-1px;
+    margin-bottom:20px;
+  }
+  h1 span{color:var(--accent);}
+  .hero-desc{
+    color:var(--muted);
+    font-size:17px;
+    max-width:540px;
+    margin-bottom:32px;
+  }
+  .hero-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13.5px;
+    padding:11px 20px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    transition:border-color 0.2s, transform 0.2s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#0B0E14;
+    border-color:var(--accent);
+    font-weight:500;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost:hover{border-color:var(--accent-2); color:var(--accent-2); transform:translateY(-2px);}
+
+  /* ---- Service map signature ---- */
+  .service-map{
+    margin-top:48px;
+    padding:22px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    overflow-x:auto;
+  }
+  .service-map .row{display:flex; align-items:center; gap:10px; white-space:nowrap;}
+  .node{
+    padding:6px 12px; border:1px solid var(--line); border-radius:5px;
+    background:var(--surface-2); color:var(--text);
+  }
+  .node.active{border-color:var(--accent); color:var(--accent);}
+  .edge{color:var(--line); font-size:14px;}
+
+  /* ---- Sections ---- */
+  section{padding:56px 0; border-bottom:1px solid var(--line);}
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:32px;
+  }
+  .section-num{font-family:'JetBrains Mono', monospace; color:var(--accent); font-size:13px;}
+  h2{font-family:'Space Grotesk', sans-serif; font-size:24px; font-weight:600;}
+
+  /* ---- Stack ---- */
+  .stack-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:20px;
+  }
+  .stack-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px;
+    transition:border-color 0.2s;
+  }
+  .stack-card:hover{border-color:var(--accent-2);}
+  .stack-card h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--accent-2);
+    text-transform:uppercase; letter-spacing:0.8px;
+    margin-bottom:12px;
+  }
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-size:13px; padding:5px 10px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:5px;
+    color:var(--text);
+  }
+
+  /* ---- Project ---- */
+  .project-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:30px;
+  }
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:16px; margin-bottom:14px;
+  }
+  .project-title{font-family:'Space Grotesk', sans-serif; font-size:20px; font-weight:600;}
+  .project-status{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px;
+    color:var(--accent-2); border:1px solid var(--accent-2);
+    padding:4px 10px; border-radius:20px; white-space:nowrap;
+  }
+  .project-desc{color:var(--muted); margin-bottom:20px; max-width:640px;}
+  .project-links{display:flex; gap:12px; flex-wrap:wrap;}
+
+  /* ---- Contact ---- */
+  .contact-row{
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+
+  footer{
+    padding:32px 0; text-align:center;
+    color:var(--muted); font-size:13px;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  @media (max-width:600px){
+    nav{flex-direction:column; gap:14px; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">dicky.dev</div>
+    <div class="nav-links">
+      <a href="#stack">Stack</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">AVAILABLE FOR WORK</div>
+    <h1>Building backend systems<br>that <span>actually ship.</span></h1>
+    <p class="hero-desc">
+      I'm Dicky — a full-stack developer focused on Node.js microservices,
+      React/TypeScript frontends, and getting real products from local dev
+      to production without the drama.
+    </p>
+    <div class="hero-links">
+      <a href="#" class="btn btn-primary" id="vercel-link">↗ Live on Vercel</a>
+      <a href="#work" class="btn btn-ghost">View Work</a>
+      <a href="#contact" class="btn btn-ghost">Contact</a>
+    </div>
+
+    <div class="service-map">
+      <div class="row">
+        <div class="node active">client</div>
+        <div class="edge">→</div>
+        <div class="node">auth-service</div>
+        <div class="edge">→</div>
+        <div class="node">registration-service</div>
+        <div class="edge">→</div>
+        <div class="node">payment-service</div>
+        <div class="edge">→</div>
+        <div class="node active">postgres × 3</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="stack">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Tech Stack</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <h3>Backend</h3>
+        <div class="tag-row">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">JWT Auth</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>Frontend</h3>
+        <div class="tag-row">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">React Query</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>Data & Infra</h3>
+        <div class="tag-row">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Render</span>
+          <span class="tag">Neon</span>
+          <span class="tag">Supabase</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <h3>Tools</h3>
+        <div class="tag-row">
+          <span class="tag">Git</span>
+          <span class="tag">Vercel</span>
+          <span class="tag">Multer</span>
+          <span class="tag">Postman</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Featured Work</h2>
+    </div>
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">InnoSpace Connect</div>
+        <div class="project-status">In Production</div>
+      </div>
+      <p class="project-desc">
+        A tech hub platform built on a Node.js/Express microservices backend
+        (auth, registration, payment — each with its own PostgreSQL database)
+        and a React/TypeScript frontend. Handles affiliate-driven student
+        registration, admin approval workflows, and commission logic, deployed
+        end-to-end on Render.
+      </p>
+      <div class="project-links">
+        <a href="#" class="btn btn-ghost">↗ Live Site</a>
+        <a href="#" class="btn btn-ghost">↗ GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:none;">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Get in Touch</h2>
+    </div>
+    <p class="hero-desc" style="margin-bottom:24px;">
+      Open to new roles, freelance work, or just talking shop about backend architecture.
+    </p>
+    <div class="contact-row">
+      <a href="mailto:you@email.com" class="btn btn-primary">Email Me</a>
+      <a href="#" class="btn btn-ghost">GitHub</a>
+      <a href="#" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    built by dicky · 2026
+  </footer>
+</div>
+
+</body>
+</html>
